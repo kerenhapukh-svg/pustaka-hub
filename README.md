@@ -1,5 +1,296 @@
 # pustaka-hub
 
+
+## Panduan Penggunaan Git dan GitHub untuk Tim
+
+Dokumen ini berisi kumpulan perintah Git dan panduan kolaborasi menggunakan GitHub selama proses pengembangan proyek Pustaka Hub.
+
+---
+
+# 1. PENGENALAN GIT DAN GITHUB
+
+- **Git:** Sistem version control untuk mencatat dan mengelola perubahan kode program.
+- **GitHub:** Platform online untuk menyimpan repository dan berkolaborasi dengan anggota tim.
+- **Repository:** Tempat penyimpanan seluruh file dan riwayat perubahan proyek.
+- **Branch:** Cabang pengembangan agar anggota dapat mengerjakan fitur secara terpisah.
+- **Commit:** Catatan perubahan yang disimpan ke dalam riwayat Git.
+- **Push:** Mengirim perubahan dari komputer ke GitHub.
+- **Pull:** Mengambil perubahan terbaru dari GitHub.
+- **Pull Request (PR):** Permintaan untuk menggabungkan perubahan dari satu branch ke branch lain.
+- **Merge:** Proses menggabungkan perubahan antar-branch.
+
+---
+
+# 2. PERINTAH DASAR GIT
+
+| Perintah                | Fungsi                                                         |
+| ----------------------- | -------------------------------------------------------------- |
+| `git init`              | Membuat repository Git lokal                                   |
+| `git clone URL`         | Mengunduh repository dari GitHub                               |
+| `git status`            | Melihat status perubahan file                                  |
+| `git add .`             | Menyiapkan semua perubahan                                     |
+| `git add nama_file`     | Menyiapkan file tertentu                                       |
+| `git commit -m "pesan"` | Menyimpan perubahan ke riwayat Git                             |
+| `git push`              | Mengirim commit ke GitHub                                      |
+| `git pull origin main`  | Mengambil perubahan terbaru dari branch main                   |
+| `git fetch origin`      | Mengambil informasi terbaru dari GitHub tanpa menggabungkannya |
+| `git log --oneline`     | Melihat riwayat commit secara ringkas                          |
+| `git diff`              | Melihat perubahan yang belum di-stage                          |
+| `git remote -v`         | Melihat alamat repository remote                               |
+
+---
+
+# 3. MEMULAI PROYEK DARI GITHUB
+
+Jika anggota tim baru ingin mengambil proyek Pustaka Hub ke laptopnya, gunakan:
+
+```bash
+git clone URL_REPOSITORY
+```
+
+Contoh:
+
+```bash
+git clone https://github.com/kerenhapukh-svg/pustaka-hub.git
+```
+
+Setelah selesai, masuk ke folder proyek:
+
+```bash
+cd pustaka-hub
+```
+
+Buka proyek menggunakan VS Code:
+
+```bash
+code .
+```
+
+---
+
+# 4. ALUR KERJA HARIAN ANGGOTA TIM
+
+Sebelum mulai mengerjakan proyek, biasakan mengambil perubahan terbaru.
+
+### Langkah 1: Mengambil perubahan terbaru
+
+```bash
+git pull origin main
+```
+
+### Langkah 2: Membuat branch baru
+
+Setiap anggota sebaiknya mengerjakan fitur menggunakan branch masing-masing.
+
+```bash
+git switch -c nama-fitur
+```
+
+Contoh:
+
+```bash
+git switch -c fitur-data-anggota
+```
+
+### Langkah 3: Mengerjakan proyek
+
+Lakukan perubahan kode menggunakan VS Code.
+
+Contoh:
+
+- Mengubah anggotaresource.php.
+- Membuat halaman data buku.
+- Menambahkan fitur peminjaman.
+- Memperbaiki tampilan website.
+
+### Langkah 4: Memeriksa perubahan
+
+```bash
+git status
+```
+
+### Langkah 5: Menyiapkan perubahan
+
+```bash
+git add .
+```
+
+### Langkah 6: Membuat commit
+
+```bash
+git commit -m "Menambahkan fitur data anggota"
+```
+
+### Langkah 7: Mengirim branch ke GitHub
+
+```bash
+git push -u origin nama-fitur
+```
+
+Contoh:
+
+```bash
+git push -u origin fitur-data-anggota
+```
+
+### Langkah 8: Membuat Pull Request
+
+1. Buka repository GitHub.
+2. Pilih menu Pull Requests.
+3. Klik New Pull Request.
+4. Pilih branch tujuan (Base): main.
+5. Pilih branch pekerjaan (Compare): fitur-data-anggota.
+6. Isi judul dan deskripsi perubahan.
+7. Klik Create Pull Request.
+8. Minta anggota yang bertugas melakukan review.
+9. Jika sudah disetujui, klik Merge Pull Request.
+
+---
+
+# 5. MENGELOLA BRANCH
+
+| Perintah                        | Fungsi                                        |
+| ------------------------------- | --------------------------------------------- |
+| `git branch`                    | Melihat daftar branch lokal                   |
+| `git branch -a`                 | Melihat seluruh branch lokal dan remote       |
+| `git branch nama`               | Membuat branch baru                           |
+| `git switch nama`               | Berpindah branch                              |
+| `git switch -c nama`            | Membuat dan berpindah ke branch baru          |
+| `git branch -d nama`            | Menghapus branch lokal yang sudah digabungkan |
+| `git push origin --delete nama` | Menghapus branch di GitHub                    |
+
+Contoh:
+
+```bash
+git branch
+git switch main
+git switch -c fitur-peminjaman
+```
+
+---
+
+# 6. MEMPERBARUI PROYEK SETELAH ANGGOTA LAIN MELAKUKAN MERGE
+
+Jika pekerjaan anggota lain sudah digabungkan ke branch main, anggota lainnya harus mengambil perubahan terbaru.
+
+```bash
+git switch main
+git pull origin main
+```
+
+Setelah itu, buat branch baru untuk pekerjaan berikutnya:
+
+```bash
+git switch -c fitur-baru
+```
+
+Dengan begitu, pekerjaan selanjutnya dimulai dari kode terbaru.
+
+---
+
+# 7. MEMERIKSA DAN MEMPERBAIKI PERUBAHAN
+
+| Perintah                         | Fungsi                                         |
+| -------------------------------- | ---------------------------------------------- |
+| `git status`                     | Melihat status file                            |
+| `git diff`                       | Melihat perubahan kode                         |
+| `git diff --staged`              | Melihat perubahan yang sudah di-stage          |
+| `git restore nama_file`          | Membatalkan perubahan file yang belum di-stage |
+| `git restore --staged nama_file` | Mengeluarkan file dari staging area            |
+| `git log --oneline`              | Melihat riwayat commit                         |
+
+**Perhatian:** Perintah `git restore` dapat membuang perubahan lokal yang belum disimpan. Periksa terlebih dahulu sebelum menggunakannya.
+
+---
+
+# 8. MENGATASI MERGE CONFLICT
+
+Merge Conflict terjadi ketika Git tidak dapat menggabungkan perubahan secara otomatis.
+
+Cara mengatasinya:
+
+1. Buka file yang mengalami konflik.
+2. Periksa kedua versi kode.
+3. Tentukan bagian yang ingin dipertahankan.
+4. Gabungkan kode yang diperlukan.
+5. Hapus seluruh penanda konflik.
+6. Simpan file.
+
+Kemudian jalankan:
+
+```bash
+git add .
+git commit -m "Menyelesaikan merge conflict"
+```
+
+Jika proses merge berasal dari Pull Request di GitHub, selesaikan konfliknya melalui GitHub atau secara lokal sesuai kondisi branch.
+
+**Catatan:** Jangan menggunakan `git push --force` sembarangan karena dapat menimpa riwayat perubahan anggota lain.
+
+---
+
+# 9. ATURAN KERJA TIM
+
+1. Selalu jalankan `git pull origin main` sebelum memulai pekerjaan baru.
+2. Jangan mengerjakan semua fitur langsung di branch main.
+3. Gunakan branch berbeda untuk setiap fitur.
+4. Gunakan commit message yang jelas dan sesuai perubahan.
+5. Jangan melakukan commit jika kode masih belum selesai atau bermasalah.
+6. Periksa perubahan sebelum melakukan push.
+7. Gunakan Pull Request agar perubahan dapat diperiksa sebelum masuk ke main.
+8. Jangan mengubah atau menghapus kode anggota lain tanpa koordinasi.
+9. Komunikasikan perubahan yang berpotensi memengaruhi file yang dikerjakan anggota lain.
+10. Jangan memasukkan file rahasia seperti `.env` ke GitHub.
+
+---
+
+# 10. CONTOH COMMIT MESSAGE
+
+Gunakan pesan commit yang singkat, jelas, dan menggambarkan perubahan.
+
+| Commit Message                        | Keterangan                     |
+| ------------------------------------- | ------------------------------ |
+| `Menambahkan fitur login`             | Menambahkan fitur login        |
+| `Memperbaiki halaman dashboard`       | Memperbaiki tampilan dashboard |
+| `Menambahkan fitur peminjaman buku`   | Menambahkan fitur peminjaman   |
+| `Memperbaiki koneksi database`        | Memperbaiki koneksi database   |
+| `Menghapus kode yang tidak digunakan` | Membersihkan kode              |
+| `Menyelesaikan merge conflict`        | Menyelesaikan konflik          |
+
+---
+
+# 11. ALUR SINGKAT YANG WAJIB DIINGAT
+
+```bash
+# 1. Mengambil proyek terbaru
+git pull origin main
+
+# 2. Membuat branch pekerjaan
+git switch -c nama-fitur
+
+# 3. Memeriksa perubahan
+git status
+
+# 4. Menyiapkan perubahan
+git add .
+
+# 5. Menyimpan perubahan
+git commit -m "Pesan perubahan"
+
+# 6. Mengirim perubahan ke GitHub
+git push -u origin nama-fitur
+
+# 7. Membuat Pull Request melalui GitHub
+# 8. Review dan Merge ke main
+```
+
+---
+
+**PENTING:**
+
+Branch `main` merupakan branch utama proyek Pustaka Hub. Setiap fitur yang dikembangkan anggota tim harus diperiksa terlebih dahulu melalui Pull Request sebelum digabungkan ke branch utama.
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -58,6 +349,8 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
 
 
 

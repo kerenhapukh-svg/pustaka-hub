@@ -1,4 +1,6 @@
-# PUSTAKA HUB
+# pustaka-hub
+
+
 ## Panduan Penggunaan Git dan GitHub untuk Tim
 
 Dokumen ini berisi kumpulan perintah Git dan panduan kolaborasi menggunakan GitHub selama proses pengembangan proyek Pustaka Hub.
@@ -21,20 +23,20 @@ Dokumen ini berisi kumpulan perintah Git dan panduan kolaborasi menggunakan GitH
 
 # 2. PERINTAH DASAR GIT
 
-| Perintah | Fungsi |
-|---|---|
-| `git init` | Membuat repository Git lokal |
-| `git clone URL` | Mengunduh repository dari GitHub |
-| `git status` | Melihat status perubahan file |
-| `git add .` | Menyiapkan semua perubahan |
-| `git add nama_file` | Menyiapkan file tertentu |
-| `git commit -m "pesan"` | Menyimpan perubahan ke riwayat Git |
-| `git push` | Mengirim commit ke GitHub |
-| `git pull origin main` | Mengambil perubahan terbaru dari branch main |
-| `git fetch origin` | Mengambil informasi terbaru dari GitHub tanpa menggabungkannya |
-| `git log --oneline` | Melihat riwayat commit secara ringkas |
-| `git diff` | Melihat perubahan yang belum di-stage |
-| `git remote -v` | Melihat alamat repository remote |
+| Perintah                | Fungsi                                                         |
+| ----------------------- | -------------------------------------------------------------- |
+| `git init`              | Membuat repository Git lokal                                   |
+| `git clone URL`         | Mengunduh repository dari GitHub                               |
+| `git status`            | Melihat status perubahan file                                  |
+| `git add .`             | Menyiapkan semua perubahan                                     |
+| `git add nama_file`     | Menyiapkan file tertentu                                       |
+| `git commit -m "pesan"` | Menyimpan perubahan ke riwayat Git                             |
+| `git push`              | Mengirim commit ke GitHub                                      |
+| `git pull origin main`  | Mengambil perubahan terbaru dari branch main                   |
+| `git fetch origin`      | Mengambil informasi terbaru dari GitHub tanpa menggabungkannya |
+| `git log --oneline`     | Melihat riwayat commit secara ringkas                          |
+| `git diff`              | Melihat perubahan yang belum di-stage                          |
+| `git remote -v`         | Melihat alamat repository remote                               |
 
 ---
 
@@ -95,6 +97,7 @@ git switch -c fitur-data-anggota
 Lakukan perubahan kode menggunakan VS Code.
 
 Contoh:
+
 - Mengubah anggotaresource.php.
 - Membuat halaman data buku.
 - Menambahkan fitur peminjaman.
@@ -146,15 +149,15 @@ git push -u origin fitur-data-anggota
 
 # 5. MENGELOLA BRANCH
 
-| Perintah | Fungsi |
-|---|---|
-| `git branch` | Melihat daftar branch lokal |
-| `git branch -a` | Melihat seluruh branch lokal dan remote |
-| `git branch nama` | Membuat branch baru |
-| `git switch nama` | Berpindah branch |
-| `git switch -c nama` | Membuat dan berpindah ke branch baru |
-| `git branch -d nama` | Menghapus branch lokal yang sudah digabungkan |
-| `git push origin --delete nama` | Menghapus branch di GitHub |
+| Perintah                        | Fungsi                                        |
+| ------------------------------- | --------------------------------------------- |
+| `git branch`                    | Melihat daftar branch lokal                   |
+| `git branch -a`                 | Melihat seluruh branch lokal dan remote       |
+| `git branch nama`               | Membuat branch baru                           |
+| `git switch nama`               | Berpindah branch                              |
+| `git switch -c nama`            | Membuat dan berpindah ke branch baru          |
+| `git branch -d nama`            | Menghapus branch lokal yang sudah digabungkan |
+| `git push origin --delete nama` | Menghapus branch di GitHub                    |
 
 Contoh:
 
@@ -187,14 +190,14 @@ Dengan begitu, pekerjaan selanjutnya dimulai dari kode terbaru.
 
 # 7. MEMERIKSA DAN MEMPERBAIKI PERUBAHAN
 
-| Perintah | Fungsi |
-|---|---|
-| `git status` | Melihat status file |
-| `git diff` | Melihat perubahan kode |
-| `git diff --staged` | Melihat perubahan yang sudah di-stage |
-| `git restore nama_file` | Membatalkan perubahan file yang belum di-stage |
-| `git restore --staged nama_file` | Mengeluarkan file dari staging area |
-| `git log --oneline` | Melihat riwayat commit |
+| Perintah                         | Fungsi                                         |
+| -------------------------------- | ---------------------------------------------- |
+| `git status`                     | Melihat status file                            |
+| `git diff`                       | Melihat perubahan kode                         |
+| `git diff --staged`              | Melihat perubahan yang sudah di-stage          |
+| `git restore nama_file`          | Membatalkan perubahan file yang belum di-stage |
+| `git restore --staged nama_file` | Mengeluarkan file dari staging area            |
+| `git log --oneline`              | Melihat riwayat commit                         |
 
 **Perhatian:** Perintah `git restore` dapat membuang perubahan lokal yang belum disimpan. Periksa terlebih dahulu sebelum menggunakannya.
 
@@ -203,16 +206,6 @@ Dengan begitu, pekerjaan selanjutnya dimulai dari kode terbaru.
 # 8. MENGATASI MERGE CONFLICT
 
 Merge Conflict terjadi ketika Git tidak dapat menggabungkan perubahan secara otomatis.
-
-Contoh penanda konflik:
-
-```text
-<<<<<<< HEAD
-Kode dari branch saat ini
-=======
-Kode dari branch lain
->>>>>>> nama-branch
-```
 
 Cara mengatasinya:
 
@@ -255,14 +248,14 @@ Jika proses merge berasal dari Pull Request di GitHub, selesaikan konfliknya mel
 
 Gunakan pesan commit yang singkat, jelas, dan menggambarkan perubahan.
 
-| Commit Message | Keterangan |
-|---|---|
-| `Menambahkan fitur login` | Menambahkan fitur login |
-| `Memperbaiki halaman dashboard` | Memperbaiki tampilan dashboard |
-| `Menambahkan fitur peminjaman buku` | Menambahkan fitur peminjaman |
-| `Memperbaiki koneksi database` | Memperbaiki koneksi database |
-| `Menghapus kode yang tidak digunakan` | Membersihkan kode |
-| `Menyelesaikan merge conflict` | Menyelesaikan konflik |
+| Commit Message                        | Keterangan                     |
+| ------------------------------------- | ------------------------------ |
+| `Menambahkan fitur login`             | Menambahkan fitur login        |
+| `Memperbaiki halaman dashboard`       | Memperbaiki tampilan dashboard |
+| `Menambahkan fitur peminjaman buku`   | Menambahkan fitur peminjaman   |
+| `Memperbaiki koneksi database`        | Memperbaiki koneksi database   |
+| `Menghapus kode yang tidak digunakan` | Membersihkan kode              |
+| `Menyelesaikan merge conflict`        | Menyelesaikan konflik          |
 
 ---
 

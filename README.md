@@ -68,7 +68,7 @@ code .
 
 ---
 
-# 4. ALUR KERJA HARIAN ANGGOTA TIM
+# 4. ALUR KERJA HARIAN
 
 Sebelum mulai mengerjakan proyek, biasakan mengambil perubahan terbaru.
 
@@ -289,6 +289,51 @@ git push -u origin nama-fitur
 **PENTING:**
 
 Branch `main` merupakan branch utama proyek Pustaka Hub. Setiap fitur yang dikembangkan anggota tim harus diperiksa terlebih dahulu melalui Pull Request sebelum digabungkan ke branch utama.
+
+## Panduan untuk Mengambil Projek dari GitHub
+
+Ikuti langkah-langkah berikut untuk mulai mengerjakan projek ini.
+
+### 1. Pastikan Sudah Punya Akses ke Repository
+
+Jika repository ini bersifat **private**, pemilik repository harus mengundang kamu terlebih dahulu:
+
+1. Buka repository di GitHub, lalu klik **Settings**.
+2. Pilih **Collaborators**, lalu klik **Add people**.
+3. Masukkan username GitHub anggota tim, lalu kirim undangan.
+
+Anggota tim yang diundang akan menerima undangan lewat email atau notifikasi GitHub. Klik **Accept invitation** untuk menerimanya.
+
+### 2. Clone Repository
+
+1. Di halaman repository GitHub, klik tombol hijau **Code**, lalu salin URL HTTPS-nya. Contoh:
+
+   ```
+   https://github.com/username-pemilik/nama-projek.git
+   ```
+
+2. Buka terminal (bisa memakai terminal di VS Code: menu **Terminal** > **New Terminal**).
+3. Masuk ke folder tempat kamu ingin menyimpan projek, lalu jalankan:
+
+   ```bash
+   git clone https://github.com/username-pemilik/nama-projek.git
+   ```
+
+Setelah perintah selesai, akan muncul folder baru bernama `nama-projek`. Folder ini sudah terhubung dengan repository GitHub.
+
+> **Catatan:** Gunakan `git clone`, bukan download ZIP. Folder hasil download ZIP tidak terhubung ke repository sehingga tidak bisa di-push kembali.
+
+### 3. Buka Projek di VS Code
+
+Masuk ke folder projek lalu buka dengan VS Code:
+
+```bash
+cd nama-projek
+code .
+```
+
+Atau lewat menu VS Code: **File** > **Open Folder**, lalu pilih folder `nama-projek`.
+
 
 
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>

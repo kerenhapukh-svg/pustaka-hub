@@ -20,7 +20,9 @@ class BukusTable
                 TextColumn::make('pengarang')
                     ->searchable(),
                 TextColumn::make('kategori.nama_kategori')
-                    ->label('Kategori'),
+                    ->label('Kategori')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('stok'),
             ])
             ->recordActions([

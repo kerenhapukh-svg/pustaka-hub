@@ -18,7 +18,7 @@ class PengembalianResource extends Resource
 {
     protected static ?string $model = Pengembalian::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedArrowDownTray;
 
     protected static ?string $navigationLabel = 'Pengembalian';
 

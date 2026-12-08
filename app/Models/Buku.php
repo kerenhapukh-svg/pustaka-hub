@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+
 class Buku extends Model
 {
     protected $fillable = [
@@ -16,7 +17,7 @@ class Buku extends Model
     ];
 
     public function kategori()
-    {
-        return $this->belongsTo(Kategori::class);
-    }
+{
+    return $this->belongsTo(Kategori::class);
+}
 }

@@ -1,0 +1,171 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Palet warna: ubah di sini kalau ingin ganti warna */
+:root {
+    --biru-topbar: #2358E0;
+    --biru-tua: #1E3A8A;
+    --biru-aktif-bg: #DBEAFE;
+    --biru-aktif-teks: #2563EB;
+    --latar-halaman: #F1F5F9;
+    --putih: #FFFFFF;
+    --teks: #1E293B;
+    --teks-redup: #64748B;
+    --garis: #E2E8F0;
+}
+
+/* 1. Latar halaman */
+html,
+body,
+.fi-body,
+.fi-layout,
+.fi-main-ctn,
+.fi-main {
+    background-color: var(--latar-halaman) !important;
+    color: var(--teks) !important;
+}
+
+/* 2. Topbar (biru) */
+.fi-topbar,
+.fi-topbar-ctn {
+    background-color: var(--biru-topbar) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-icon-btn svg,
+.fi-topbar .fi-logo,
+.fi-topbar .fi-user-menu-trigger {
+    color: var(--putih) !important;
+}
+
+.fi-topbar .fi-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 3. Sidebar (putih), header sidebar (biru tua) */
+.fi-sidebar,
+.fi-sidebar-nav {
+    background-color: var(--putih) !important;
+}
+
+.fi-sidebar {
+    border-color: var(--garis) !important;
+}
+
+.fi-sidebar-header-ctn,
+.fi-sidebar-header {
+    background-color: var(--biru-tua) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar-header .fi-logo,
+.fi-sidebar-header a,
+.fi-sidebar-header .fi-icon-btn {
+    color: var(--putih) !important;
+}
+
+/* 4. Menu sidebar: ukuran teks, warna teks dan ikon */
+.fi-sidebar-item-label {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: var(--teks) !important;
+}
+
+.fi-sidebar-item-icon {
+    color: var(--teks-redup) !important;
+}
+
+/* 5. Menu saat kursor diarahkan */
+.fi-sidebar-item > .fi-sidebar-item-btn:hover {
+    background-color: var(--latar-halaman) !important;
+    border-radius: 10px !important;
+}
+
+/* 6. Menu yang sedang aktif */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--biru-aktif-bg) !important;
+    border-radius: 10px !important;
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    color: var(--biru-aktif-teks) !important;
+}
+
+/* 7. Sidebar mode ciut: hanya ikon, ikon di tengah */
+.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-btn {
+    justify-content: center !important;
+}
+
+/* 8. Kartu, tabel, modal, dan dropdown (putih) */
+.fi-section,
+.fi-ta-ctn,
+.fi-modal-window,
+.fi-dropdown-panel {
+    background-color: var(--putih) !important;
+    border: 1px solid var(--garis) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* 9. Kepala tabel */
+.fi-ta-header-cell {
+    background-color: #F8FAFC !important;
+}
+
+/* 10. Kolom isian formulir */
+.fi-input-wrp {
+    background-color: var(--putih) !important;
+    border-color: var(--garis) !important;
+}
+
+/* 11. Teks judul dan keterangan */
+.fi-header-heading,
+.fi-section-header-heading,
+.fi-ta-header-cell-label {
+    color: var(--teks) !important;
+}
+
+.fi-header-subheading,
+.fi-section-header-description {
+    color: var(--teks-redup) !important;
+}
+
+/* 12. Halaman login */
+.fi-simple-layout,
+.fi-simple-main {
+    background-color: var(--latar-halaman) !important;
+}
+
+/* 13. Kotak statistik dashboard: biru penuh, teks putih */
+.fi-wi-stats-overview-stat {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(135deg, #2358E0, #3B82F6) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(35, 88, 224, 0.25) !important;
+}
+
+/* Semua teks dan ikon di dalam kotak jadi putih */
+.fi-wi-stats-overview-stat,
+.fi-wi-stats-overview-stat * {
+    color: #FFFFFF !important;
+}
+
+/* Lingkaran dekoratif di pojok kanan atas, seperti contoh DropX */
+.fi-wi-stats-overview-stat::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+}

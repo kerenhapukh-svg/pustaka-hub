@@ -18,7 +18,7 @@ class BukuResource extends Resource
 {
     protected static ?string $model = Buku::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 
     protected static ?string $navigationLabel = 'Data Buku';
 

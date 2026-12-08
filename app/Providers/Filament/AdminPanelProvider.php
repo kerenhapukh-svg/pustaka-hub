@@ -18,6 +18,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Martin6363\SidebarResize\SidebarResizePlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -27,9 +28,19 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
+            ->brandName('Pustaka Hub')
+            ->darkMode(false)
+            ->sidebarCollapsibleOnDesktop()
+            ->sidebarWidth('18rem')
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Blue,
+            ])
+            ->plugins([
+                SidebarResizePlugin::make()
+                    ->minWidth(220)
+                    ->maxWidth(450),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')

@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Filament\Resources\Bukus\Schemas;
-
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -21,9 +21,18 @@ class BukuForm
                     ->required()
                     ->numeric()
                     ->default(0),
-                TextInput::make('kategori_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('kategori_id')
+                ->label('Kategori')
+                ->relationship('kategori', 'nama_kategori')
+                ->searchable()
+                ->preload()
+                ->required(),
+                Select::make('kategori_id')
+                ->label('Kategori')
+                ->relationship('kategori', 'nama_kategori')
+                ->searchable()
+                ->preload()
+                ->required(),
             ]);
     }
 }

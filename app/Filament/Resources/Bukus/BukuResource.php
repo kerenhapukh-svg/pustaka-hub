@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Bukus;
 
+use App\Support\Peran;
+use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\Bukus\Pages\CreateBuku;
 use App\Filament\Resources\Bukus\Pages\EditBuku;
 use App\Filament\Resources\Bukus\Pages\ListBukus;
@@ -41,6 +43,31 @@ class BukuResource extends Resource
         return [
             //
         ];
+    }
+
+    public static function canViewAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas', 'anggota');
+    }
+
+    public static function canCreate(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
     }
 
     public static function getPages(): array

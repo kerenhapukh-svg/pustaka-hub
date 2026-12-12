@@ -2,6 +2,11 @@
 
 namespace App\Filament\Resources\RiwayatPeminjamen;
 
+use App\Models\Anggota;
+use App\Support\Peran;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\RiwayatPeminjamen\Pages\ListRiwayatPeminjamen;
 use App\Filament\Resources\RiwayatPeminjamen\Tables\RiwayatPeminjamenTable;
 use App\Models\Peminjaman;
@@ -23,6 +28,24 @@ class RiwayatPeminjamanResource extends Resource
     protected static ?string $pluralModelLabel = 'Riwayat Peminjaman';
 
     protected static ?string $slug = 'riwayat-peminjaman';
+
+    public static function canViewAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas', 'anggota');
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        if (Peran::adalah('anggota')) {
+            $anggotaId = Anggota::where('user_id', Auth::id())->value('id');
+
+            $query->where('anggota_id', $anggotaId);
+        }
+
+        return $query;
+    }
 
     public static function table(Table $table): Table
     {

@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Pengembalians;
 
+
+use App\Support\Peran;
+use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\Pengembalians\Pages\CreatePengembalian;
 use App\Filament\Resources\Pengembalians\Pages\EditPengembalian;
 use App\Filament\Resources\Pengembalians\Pages\ListPengembalians;
@@ -26,6 +29,31 @@ class PengembalianResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Pengembalian';
 
+    public static function canViewAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canCreate(): bool
+    {
+        return Peran::adalah('petugas');
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
+    }
+
 
     public static function form(Schema $schema): Schema
     {
@@ -36,6 +64,7 @@ class PengembalianResource extends Resource
     {
         return PengembaliansTable::configure($table);
     }
+
 
     public static function getRelations(): array
     {

@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Peminjamen;
 
+
+use App\Support\Peran;
+use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\Peminjamen\Pages\CreatePeminjaman;
 use App\Filament\Resources\Peminjamen\Pages\EditPeminjaman;
 use App\Filament\Resources\Peminjamen\Pages\ListPeminjamen;
@@ -34,6 +37,31 @@ class PeminjamanResource extends Resource
     public static function table(Table $table): Table
     {
         return PeminjamenTable::configure($table);
+    }
+
+    public static function canViewAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canCreate(): bool
+    {
+        return Peran::adalah('petugas');
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
     }
 
     public static function getRelations(): array

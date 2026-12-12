@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Kategoris;
 
+use App\Support\Peran;
+use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\Kategoris\Pages\CreateKategori;
 use App\Filament\Resources\Kategoris\Pages\EditKategori;
 use App\Filament\Resources\Kategoris\Pages\ListKategoris;
@@ -25,6 +27,7 @@ class KategoriResource extends Resource
     protected static ?string $modelLabel = 'Kategori';
     
     protected static ?string $pluralModelLabel = 'Kategori';
+    
 
     public static function form(Schema $schema): Schema
     {
@@ -50,5 +53,30 @@ class KategoriResource extends Resource
             'create' => CreateKategori::route('/create'),
             'edit' => EditKategori::route('/{record}/edit'),
         ];
+    }
+
+    public static function canViewAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canCreate(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
     }
 }

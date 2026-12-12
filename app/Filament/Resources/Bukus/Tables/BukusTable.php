@@ -8,6 +8,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use App\Support\Peran;
 
 class BukusTable
 {
@@ -26,13 +27,15 @@ class BukusTable
                 TextColumn::make('stok'),
             ])
             ->recordActions([
-                EditAction::make(),
-                DeleteAction::make(),
+                EditAction::make()
+                    ->visible(fn () => Peran::adalah('admin', 'petugas')),
+                DeleteAction::make()
+                    ->visible(fn () => Peran::adalah('admin', 'petugas')),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
-                ]),
+                ])->visible(fn () => Peran::adalah('admin', 'petugas')),
             ]);
     }
 }

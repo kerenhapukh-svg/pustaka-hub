@@ -9,6 +9,7 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use App\Support\Peran;
+use Filament\Support\Icons\Heroicon;
 
 class BukusTable
 {
@@ -25,17 +26,28 @@ class BukusTable
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('stok'),
+                TextColumn::make('lokasi_rak')
+                    ->label('Lokasi Rak')
+                    ->searchable()
+                    ->placeholder('-'),
             ])
+
+            ->emptyStateHeading('Buku tidak ditemukan')
+            ->emptyStateDescription('Coba kata kunci lain, misalnya judul, pengarang, atau lokasi rak.')
+            ->emptyStateIcon(Heroicon::OutlinedBookOpen)
             ->recordActions([
                 EditAction::make()
                     ->visible(fn () => Peran::adalah('admin', 'petugas')),
                 DeleteAction::make()
                     ->visible(fn () => Peran::adalah('admin', 'petugas')),
+                
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ])->visible(fn () => Peran::adalah('admin', 'petugas')),
+                
             ]);
+            
     }
 }

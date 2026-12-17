@@ -13,6 +13,7 @@ class Buku extends Model
         'penerbit',
         'tahun_terbit',
         'stok',
+        'lokasi_rak',
         'kategori_id',
     ];
 

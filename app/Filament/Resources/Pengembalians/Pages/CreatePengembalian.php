@@ -25,7 +25,7 @@ class CreatePengembalian extends CreateRecord
 
         $data['user_id'] = Auth::id();
         $data['jumlah_hari_terlambat'] = $hariTerlambat;
-        $data['denda'] = $hariTerlambat * 1000;
+        $data['denda'] = $hariTerlambat * 2000;
 
         return $data;
     }

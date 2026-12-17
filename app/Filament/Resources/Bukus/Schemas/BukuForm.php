@@ -21,18 +21,17 @@ class BukuForm
                     ->required()
                     ->numeric()
                     ->default(0),
+                TextInput::make('lokasi_rak')
+                    ->label('Lokasi Rak')
+                    ->placeholder('Contoh: Rak A-02')
+                    ->maxLength(50),
                 Select::make('kategori_id')
                 ->label('Kategori')
                 ->relationship('kategori', 'nama_kategori')
                 ->searchable()
                 ->preload()
                 ->required(),
-                Select::make('kategori_id')
-                ->label('Kategori')
-                ->relationship('kategori', 'nama_kategori')
-                ->searchable()
-                ->preload()
-                ->required(),
+                
             ]);
     }
 }

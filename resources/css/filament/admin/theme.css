@@ -169,3 +169,21 @@ body,
     background-color: rgba(255, 255, 255, 0.15);
     pointer-events: none;
 }
+
+/* Latar foto rak buku di halaman login */
+.fi-simple-layout {
+    position: relative;
+    isolation: isolate;
+}
+
+.fi-simple-layout::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url('/images/rak-buku1.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.50;
+    filter: blur(2px);
+}

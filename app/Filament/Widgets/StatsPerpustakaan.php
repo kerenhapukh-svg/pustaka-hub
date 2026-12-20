@@ -7,11 +7,17 @@ use App\Models\Buku;
 use App\Models\DetailPeminjaman;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use App\Support\Peran;
 
 class StatsPerpustakaan extends StatsOverviewWidget
 {
 
     protected static ?int $sort = -10;
+
+    public static function canView(): bool
+    {
+        return Peran::adalah('admin', 'petugas');
+    }
 
     protected function getStats(): array
     {

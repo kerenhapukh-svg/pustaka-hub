@@ -19,6 +19,8 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Martin6363\SidebarResize\SidebarResizePlugin;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Support\HtmlString;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -42,6 +44,20 @@ class AdminPanelProvider extends PanelProvider
                     ->minWidth(220)
                     ->maxWidth(450),
             ])
+
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_BEFORE,
+                fn (): HtmlString => new HtmlString('
+                    <div style="text-align: center; margin-bottom: 1rem;">
+                        <p style="margin: 0; font-size: 1.125rem; font-weight: 600;">
+                            Selamat datang di Pustaka Hub!
+                        </p>
+                        <p style="margin: 0.25rem 0 0; font-size: 0.95rem; opacity: 0.75;">
+                            Silakan nikmati layanan kami.
+                        </p>
+                    </div>
+                ')
+            )
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([

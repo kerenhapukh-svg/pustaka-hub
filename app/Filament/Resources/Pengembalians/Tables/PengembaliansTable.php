@@ -26,8 +26,6 @@ class PengembaliansTable
                         'hilang' => 'danger',
                         default => 'gray',
                     }),
-                TextColumn::make('jumlah_hari_terlambat')
-                    ->label('Hari Terlambat'),
                 TextColumn::make('denda')
                     ->label('Denda')
                     ->formatStateUsing(fn ($state) => 'Rp ' . number_format($state, 0, ',', '.')),

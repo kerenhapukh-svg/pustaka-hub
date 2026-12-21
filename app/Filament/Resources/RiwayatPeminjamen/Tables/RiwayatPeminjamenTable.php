@@ -43,14 +43,7 @@ class RiwayatPeminjamenTable
                         'dikembalikan' => 'success',
                         default => 'gray',
                     }),
-                TextColumn::make('hari_terlambat')
-                    ->label('Hari Terlambat')
-                    ->state(function ($record): int {
-                        $tempo   = Carbon::parse($record->peminjaman->tanggal_jatuh_tempo)->startOfDay();
-                        $kembali = Carbon::parse($record->tanggal_kembali)->startOfDay();
-
-                        return max(0, (int) $tempo->diffInDays($kembali, false));
-                    }),
+                    
                 TextColumn::make('pengembalian.denda')
                     ->label('Denda')
                     ->formatStateUsing(fn ($state) => 'Rp ' . number_format($state, 0, ',', '.'))

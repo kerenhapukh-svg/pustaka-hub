@@ -13,7 +13,6 @@ class Pengembalian extends Model
         'user_id',
         'tanggal_kembali',
         'kondisi_buku',
-        'jumlah_hari_terlambat',
         'denda',
     ];
 

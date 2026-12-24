@@ -37,16 +37,14 @@ class BukusTable
             ->emptyStateIcon(Heroicon::OutlinedBookOpen)
             ->recordActions([
                 EditAction::make()
-                    ->visible(fn () => Peran::adalah('admin', 'petugas')),
+                    ->visible(fn () => Peran::adalah('petugas')),
                 DeleteAction::make()
-                    ->visible(fn () => Peran::adalah('admin', 'petugas')),
-                
+                    ->visible(fn () => Peran::adalah('petugas')),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
-                ])->visible(fn () => Peran::adalah('admin', 'petugas')),
-                
+                ])->visible(fn () => Peran::adalah('petugas')),
             ]);
             
     }

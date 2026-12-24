@@ -47,27 +47,27 @@ class BukuResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return Peran::adalah('admin', 'petugas', 'anggota');
+        return Peran::adalah('petugas', 'anggota');
     }
 
     public static function canCreate(): bool
     {
-        return Peran::adalah('admin', 'petugas');
+        return Peran::adalah('petugas');
     }
 
     public static function canEdit(Model $record): bool
     {
-        return Peran::adalah('admin', 'petugas');
+        return Peran::adalah('petugas');
     }
 
     public static function canDelete(Model $record): bool
     {
-        return Peran::adalah('admin', 'petugas');
+        return Peran::adalah('petugas');
     }
 
     public static function canDeleteAny(): bool
     {
-        return Peran::adalah('admin', 'petugas');
+        return Peran::adalah('petugas');
     }
 
     public static function getPages(): array

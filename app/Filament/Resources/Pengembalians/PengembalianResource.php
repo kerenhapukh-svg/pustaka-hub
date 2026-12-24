@@ -31,7 +31,7 @@ class PengembalianResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return Peran::adalah('admin', 'petugas');
+        return Peran::adalah('petugas');
     }
 
     public static function canCreate(): bool

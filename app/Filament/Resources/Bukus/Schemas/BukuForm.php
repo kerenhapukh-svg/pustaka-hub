@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Bukus\Schemas;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Filament\Forms\Components\FileUpload;
 
 class BukuForm
 {
@@ -31,6 +32,14 @@ class BukuForm
                 ->searchable()
                 ->preload()
                 ->required(),
+                FileUpload::make('foto')
+                ->label('Foto Sampul')
+                ->image()
+                ->disk('public')
+                ->directory('foto-buku')
+                ->visibility('public')
+                ->maxSize(2048)
+                ->helperText('Format JPG atau PNG, maksimal 2 MB. Boleh dikosongkan.'),
                 
             ]);
     }

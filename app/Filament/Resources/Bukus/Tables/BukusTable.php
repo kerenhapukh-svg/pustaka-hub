@@ -10,6 +10,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use App\Support\Peran;
 use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\ImageColumn;
 
 class BukusTable
 {
@@ -30,6 +31,10 @@ class BukusTable
                     ->label('Lokasi Rak')
                     ->searchable()
                     ->placeholder('-'),
+                ImageColumn::make('foto')
+                    ->label('Foto')
+                    ->disk('public')
+                    ->imageHeight(64),
             ])
 
             ->emptyStateHeading('Buku tidak ditemukan')
@@ -46,6 +51,8 @@ class BukusTable
                     DeleteBulkAction::make(),
                 ])->visible(fn () => Peran::adalah('petugas')),
             ]);
+
+            
             
     }
 }

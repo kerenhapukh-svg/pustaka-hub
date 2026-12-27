@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Pengembalians;
 
 use App\Support\Peran;
 use Illuminate\Database\Eloquent\Model;
-use App\Filament\Resources\Pengembalians\Pages\CreatePengembalian;
 use App\Filament\Resources\Pengembalians\Pages\EditPengembalian;
 use App\Filament\Resources\Pengembalians\Pages\ListPengembalians;
 use App\Filament\Resources\Pengembalians\Schemas\PengembalianForm;
@@ -36,12 +35,13 @@ class PengembalianResource extends Resource
 
     public static function canCreate(): bool
     {
-        return Peran::adalah('petugas');
+        return false;
     }
+
 
     public static function canEdit(Model $record): bool
     {
-        return false;
+        return Peran::adalah('petugas') && $record->peminjaman?->status === 'dipinjam';
     }
 
     public static function canDelete(Model $record): bool
@@ -77,7 +77,6 @@ class PengembalianResource extends Resource
     {
         return [
             'index' => ListPengembalians::route('/'),
-            'create' => CreatePengembalian::route('/create'),
             'edit' => EditPengembalian::route('/{record}/edit'),
         ];
     }

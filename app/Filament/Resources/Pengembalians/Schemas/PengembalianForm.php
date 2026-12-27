@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Pengembalians\Schemas;
 
-use App\Models\Peminjaman;
 use Carbon\Carbon;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class PengembalianForm
@@ -14,34 +15,71 @@ class PengembalianForm
     {
         return $schema
             ->components([
-                Select::make('peminjaman_id')
-                    ->label('Peminjaman')
-                    ->options(function () {
-                        return Peminjaman::with('anggota')
-                            ->where('status', 'dipinjam')
-                            ->get()
-                            ->mapWithKeys(fn ($p) => [
-                                $p->id => '#' . $p->id . ' - ' . $p->anggota->nama
-                                    . ' (jatuh tempo '
-                                    . Carbon::parse($p->tanggal_jatuh_tempo)->format('d M Y')
-                                    . ')',
-                            ]);
-                    })
-                    ->searchable()
-                    ->required(),
+                TextInput::make('info_anggota')
+                    ->label('Anggota')
+                    ->disabled()
+                    ->dehydrated(false)
+                    ->afterStateHydrated(fn ($component, $record) => $component->state(
+                        $record?->peminjaman?->anggota?->nama
+                    )),
+                TextInput::make('info_tanggal_pinjam')
+                    ->label('Tanggal Pinjam')
+                    ->disabled()
+                    ->dehydrated(false)
+                    ->afterStateHydrated(fn ($component, $record) => $component->state(
+                        $record?->peminjaman
+                            ? Carbon::parse($record->peminjaman->tanggal_pinjam)->format('d M Y')
+                            : null
+                    )),
+                TextInput::make('info_jatuh_tempo')
+                    ->label('Jatuh Tempo')
+                    ->disabled()
+                    ->dehydrated(false)
+                    ->afterStateHydrated(fn ($component, $record) => $component->state(
+                        $record?->peminjaman
+                            ? Carbon::parse($record->peminjaman->tanggal_jatuh_tempo)->format('d M Y')
+                            : null
+                    )),
                 DatePicker::make('tanggal_kembali')
                     ->label('Tanggal Kembali')
-                    ->default(now())
-                    ->required(),
-                Select::make('kondisi_buku')
-                    ->label('Kondisi Buku')
-                    ->options([
-                        'baik' => 'Baik',
-                        'rusak' => 'Rusak',
-                        'hilang' => 'Hilang',
+                    ->required()
+                    ->maxDate(now())
+                    ->afterStateHydrated(fn ($component, $state) => $component->state(
+                        $state ?? now()->toDateString()
+                    )),
+                Repeater::make('details')
+                    ->label('Kondisi Tiap Buku')
+                    ->relationship()
+                    ->schema([
+                        Select::make('buku_id')
+                            ->label('Buku')
+                            ->relationship('buku', 'judul')
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->validatedWhenNotDehydrated(false),
+                        TextInput::make('jumlah')
+                            ->label('Jumlah')
+                            ->numeric()
+                            ->disabled()
+                            ->dehydrated(false)
+                            ->validatedWhenNotDehydrated(false),
+                        Select::make('kondisi_kembali')
+                            ->label('Kondisi saat kembali')
+                            ->options([
+                                'baik' => 'Baik',
+                                'rusak' => 'Rusak',
+                                'hilang' => 'Hilang',
+                            ])
+                            ->required()
+                            ->afterStateHydrated(fn ($component, $state) => $component->state(
+                                $state ?? 'baik'
+                            )),
                     ])
-                    ->default('baik')
-                    ->required(),
+                    ->columns(3)
+                    ->addable(false)
+                    ->deletable(false)
+                    ->reorderable(false)
+                    ->columnSpanFull(),
             ]);
     }
 }

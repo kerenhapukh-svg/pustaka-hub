@@ -12,7 +12,7 @@ class Pengembalian extends Model
         'peminjaman_id',
         'user_id',
         'tanggal_kembali',
-        'kondisi_buku',
+        'jumlah_hari_terlambat',
         'denda',
     ];
 
@@ -24,5 +24,10 @@ class Pengembalian extends Model
     public function petugas()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function details()
+    {
+        return $this->hasMany(DetailPeminjaman::class, 'peminjaman_id', 'peminjaman_id');
     }
 }

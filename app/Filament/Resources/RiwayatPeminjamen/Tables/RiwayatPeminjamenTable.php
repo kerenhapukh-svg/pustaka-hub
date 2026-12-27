@@ -48,6 +48,17 @@ class RiwayatPeminjamenTable
                     ->label('Denda')
                     ->formatStateUsing(fn ($state) => 'Rp ' . number_format($state, 0, ',', '.'))
                     ->placeholder('-'),
+                TextColumn::make('pengembalian.denda')
+                    ->label('Denda')
+                    ->formatStateUsing(fn ($state, $record) => $record->status === 'dipinjam'
+                        ? '-'
+                        : 'Rp ' . number_format($state, 0, ',', '.'))
+                    ->placeholder('-'),
+                TextColumn::make('details.kondisi_kembali')
+                    ->label('Kondisi')
+                    ->listWithLineBreaks()
+                    ->bulleted()
+                    ->formatStateUsing(fn ($state) => $state ? ucfirst($state) : '-'),
             ])
             ->filters([
                 SelectFilter::make('status')

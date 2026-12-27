@@ -22,5 +22,8 @@ class CreatePeminjaman extends CreateRecord
         foreach ($this->record->details as $detail) {
             $detail->buku->decrement('stok', $detail->jumlah);
         }
+
+        // Siapkan data pengembalian yang masih kosong
+        $this->record->pengembalian()->create([]);
     }
 }

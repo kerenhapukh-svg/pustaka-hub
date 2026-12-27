@@ -9,9 +9,10 @@ class DetailPeminjaman extends Model
     protected $table = 'detail_peminjamans';
 
     protected $fillable = [
-        'peminjaman_id',
-        'buku_id',
-        'jumlah',
+    'peminjaman_id',
+    'buku_id',
+    'jumlah',
+    'kondisi_kembali',
     ];
 
     public function peminjaman()

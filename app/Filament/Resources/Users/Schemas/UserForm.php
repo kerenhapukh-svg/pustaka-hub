@@ -24,7 +24,6 @@ class UserForm
                     ->options([
                         'admin' => 'Admin',
                         'petugas' => 'Petugas',
-                        'anggota' => 'Anggota',
                     ])
                     ->required(),
                 TextInput::make('password')

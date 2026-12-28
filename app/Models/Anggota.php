@@ -11,8 +11,7 @@ class Anggota extends Model
     'nama',
     'alamat',
     'no_hp',
-    'user_id',
-    ];
+];
 
     public function user()
     {

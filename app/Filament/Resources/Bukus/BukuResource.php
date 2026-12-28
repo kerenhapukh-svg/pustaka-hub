@@ -47,7 +47,7 @@ class BukuResource extends Resource
 
     public static function canViewAny(): bool
     {
-        return Peran::adalah('petugas', 'anggota');
+        return Peran::adalah('petugas');
     }
 
     public static function canCreate(): bool

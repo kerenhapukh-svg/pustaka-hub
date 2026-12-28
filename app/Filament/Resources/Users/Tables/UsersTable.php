@@ -23,7 +23,6 @@ class UsersTable
                     ->color(fn (string $state): string => match ($state) {
                         'admin' => 'danger',
                         'petugas' => 'warning',
-                        'anggota' => 'success',
                         default => 'gray',
                     }),
             ])

@@ -11,7 +11,7 @@ class EditPengembalian extends EditRecord
 {
     protected static string $resource = PengembalianResource::class;
 
-    protected const TARIF_DENDA_PER_HARI = 2000;
+    protected const TARIF_DENDA_PER_HARI = 1000;
 
     // Kondisi yang TIDAK menambah stok saat buku dikembalikan
     protected const KONDISI_TIDAK_MENAMBAH_STOK = ['hilang'];

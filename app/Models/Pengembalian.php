@@ -12,7 +12,6 @@ class Pengembalian extends Model
         'peminjaman_id',
         'user_id',
         'tanggal_kembali',
-        'jumlah_hari_terlambat',
         'denda',
     ];
 

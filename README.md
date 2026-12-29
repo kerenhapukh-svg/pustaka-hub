@@ -1,349 +1,137 @@
-# pustaka-hub
+# Pustaka Hub
 
+Sistem informasi perpustakaan berbasis **Laravel 13 + Filament 5** dengan **raw SQL** (DDL, DML, JOIN, agregasi, subquery, VIEW, TRIGGER, FUNCTION, PROCEDURE) sesuai pedoman laporan akhir UAS **Perancangan Basis Data**.
 
-## Panduan Penggunaan Git dan GitHub untuk Tim
-
-Dokumen ini berisi kumpulan perintah Git dan panduan kolaborasi menggunakan GitHub selama proses pengembangan proyek Pustaka Hub.
-
----
-
-# 1. PENGENALAN GIT DAN GITHUB
-
-- **Git:** Sistem version control untuk mencatat dan mengelola perubahan kode program.
-- **GitHub:** Platform online untuk menyimpan repository dan berkolaborasi dengan anggota tim.
-- **Repository:** Tempat penyimpanan seluruh file dan riwayat perubahan proyek.
-- **Branch:** Cabang pengembangan agar anggota dapat mengerjakan fitur secara terpisah.
-- **Commit:** Catatan perubahan yang disimpan ke dalam riwayat Git.
-- **Push:** Mengirim perubahan dari komputer ke GitHub.
-- **Pull:** Mengambil perubahan terbaru dari GitHub.
-- **Pull Request (PR):** Permintaan untuk menggabungkan perubahan dari satu branch ke branch lain.
-- **Merge:** Proses menggabungkan perubahan antar-branch.
+- Laporan lengkap: `laporan/Laporan_UAS_PBD_PustakaHub.docx` (PDF: `laporan/Laporan_UAS_PBD_PustakaHub.pdf`)
+- Panduan Git untuk tim: [`docs/PANDUAN_GIT.md`](docs/PANDUAN_GIT.md)
+- Skrip SQL: folder [`db/`](db/) — lihat [`db/README.md`](db/README.md)
 
 ---
 
-# 2. PERINTAH DASAR GIT
+## 1. Fitur aplikasi
 
-| Perintah                | Fungsi                                                         |
-| ----------------------- | -------------------------------------------------------------- |
-| `git init`              | Membuat repository Git lokal                                   |
-| `git clone URL`         | Mengunduh repository dari GitHub                               |
-| `git status`            | Melihat status perubahan file                                  |
-| `git add .`             | Menyiapkan semua perubahan                                     |
-| `git add nama_file`     | Menyiapkan file tertentu                                       |
-| `git commit -m "pesan"` | Menyimpan perubahan ke riwayat Git                             |
-| `git push`              | Mengirim commit ke GitHub                                      |
-| `git pull origin main`  | Mengambil perubahan terbaru dari branch main                   |
-| `git fetch origin`      | Mengambil informasi terbaru dari GitHub tanpa menggabungkannya |
-| `git log --oneline`     | Melihat riwayat commit secara ringkas                          |
-| `git diff`              | Melihat perubahan yang belum di-stage                          |
-| `git remote -v`         | Melihat alamat repository remote                               |
+| Kode | Fitur | Data utama | Operasi basis data |
+| --- | --- | --- | --- |
+| F-01 | Kelola pengguna (khusus admin) | `users` | INSERT / SELECT / UPDATE / DELETE |
+| F-02 | Kelola data anggota | `anggotas` | INSERT / SELECT / UPDATE / DELETE |
+| F-03 | Kelola data kategori | `kategoris` | **DELETE raw SQL** + penanganan FK |
+| F-04 | Kelola data buku (khusus petugas) | `bukus`, `kategoris` | **UPDATE raw SQL** + CHECK/UNIQUE, unggah foto |
+| F-05 | Transaksi peminjaman | `peminjamans`, `detail_peminjamans` | **INSERT raw SQL** + **TRIGGER** stok |
+| F-06 | Transaksi pengembalian | `pengembalians`, `detail_peminjamans`, `log_status_peminjamans` | **CALL procedure** + FUNCTION denda + TRIGGER audit |
+| F-07 | Riwayat peminjaman | semua tabel transaksi | SELECT + filter status + JOIN |
+| F-08 | Dashboard dan Laporan & Analitik | `v_statistik_perpustakaan`, `v_peminjaman_aktif`, `v_rekap_kategori` | **SELECT raw SQL**, JOIN, GROUP BY/HAVING, subquery |
 
----
+Peran: `admin` dan `petugas` (kolom `users.role`, dijaga CHECK). Anggota tidak memiliki akun login.
+Admin mengelola pengguna, anggota, kategori, riwayat, dan laporan; petugas mengelola buku, peminjaman, pengembalian, riwayat, dan laporan.
 
-# 3. MEMULAI PROYEK DARI GITHUB / Panduan untuk Mengambil Projek dari GitHub
+## 2. Kebutuhan
 
-Jika anggota tim baru ingin mengambil proyek Pustaka Hub ke laptopnya, gunakan:
+- PHP 8.3+ (diuji dengan PHP 8.5.14), Composer
+- MariaDB 10.4+ / MySQL 8.0+ (diuji dengan MariaDB 10.4.32 XAMPP, port 3307)
+- Node.js + npm (aset sudah tersedia di `public/build`)
 
-```bash
-git clone URL_REPOSITORY
-```
-
-Contoh:
+## 3. Menjalankan aplikasi
 
 ```bash
-git clone https://github.com/kerenhapukh-svg/pustaka-hub.git
+composer install
+cp .env.example .env          # sesuaikan DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME
+php artisan key:generate
+
+# Buat database pustaka_hub dan pustaka_hub_test (untuk pengujian)
+php artisan migrate:fresh --seed
 ```
 
-Setelah selesai, masuk ke folder proyek:
+`migrate:fresh --seed` membangun seluruh tabel + constraint + objek SQL (dari `db/*.sql`) dan memuat data uji `db/02_seed.sql`.
 
 ```bash
-cd pustaka-hub
+php artisan serve             # http://127.0.0.1:8000/admin
 ```
 
-Buka proyek menggunakan VS Code:
+### Akun demo (kata sandi semua: `password`)
+
+| Peran | Email |
+| --- | --- |
+| admin | `admin@pustaka.test` |
+| petugas | `petugas1@pustaka.test`, `petugas2@pustaka.test`, `petugas3@pustaka.test`, `petugas4@pustaka.test` |
+
+## 4. Skrip SQL manual
+
+Urutan impor (penting):
+
+| Urutan | Berkas | Isi |
+| --- | --- | --- |
+| 1 | `db/01_schema.sql` | DDL 8 tabel domain + PK/FK/UNIQUE/CHECK/indeks |
+| 2 | `db/02_seed.sql` | data uji sintetis (5 pengguna, 8 anggota, 6 kategori, 13 buku, 14 peminjaman, 26 detail, 14 pengembalian, 6 log) |
+| 3 | `db/06_function.sql` | `fn_hari_terlambat`, `fn_hitung_denda` (Rp1.000/hari) |
+| 4 | `db/07_procedure.sql` | `sp_proses_pengembalian` |
+| 5 | `db/04_view.sql` | `v_peminjaman_aktif`, `v_rekap_kategori`, `v_statistik_perpustakaan` |
+| 6 | `db/05_trigger.sql` | `trg_detail_before_insert`, `trg_detail_after_insert`, `trg_peminjaman_after_update` |
+| 7 | `db/03_queries.sql` | DML, SELECT filter, JOIN, GROUP BY/HAVING, subquery, VIEW, FUNCTION |
+| 8 | `db/08_demo_objek.sql` | demo TRIGGER/PROCEDURE dengan bukti sebelum–sesudah (ROLLBACK di akhir) |
+
+Cara termudah (memakai koneksi aplikasi, mencetak tabel per statement):
 
 ```bash
-code .
+php artisan pustaka:sql db/01_schema.sql
+php artisan pustaka:sql db/02_seed.sql
+php artisan pustaka:sql db/06_function.sql
+php artisan pustaka:sql db/07_procedure.sql
+php artisan pustaka:sql db/04_view.sql
+php artisan pustaka:sql db/05_trigger.sql
+php artisan pustaka:sql db/03_queries.sql
+php artisan pustaka:sql db/08_demo_objek.sql --continue
 ```
 
----
-
-# 4. ALUR KERJA HARIAN
-
-Sebelum mulai mengerjakan proyek, biasakan mengambil perubahan terbaru.
-
-### Langkah 1: Mengambil perubahan terbaru
+## 5. Pengujian
 
 ```bash
-git pull origin main
+php artisan test
 ```
 
-### Langkah 2: Membuat branch baru
-
-Setiap anggota sebaiknya mengerjakan fitur menggunakan branch masing-masing.
-
-```bash
-git switch -c nama-fitur
-```
-
-Contoh:
-
-```bash
-git switch -c fitur-data-anggota
-```
-
-### Langkah 3: Mengerjakan proyek
-
-Lakukan perubahan kode menggunakan VS Code.
-
-Contoh:
-
-- Mengubah anggotaresource.php.
-- Membuat halaman data buku.
-- Menambahkan fitur peminjaman.
-- Memperbaiki tampilan website.
-
-### Langkah 4: Memeriksa perubahan
-
-```bash
-git status
-```
-
-### Langkah 5: Menyiapkan perubahan
-
-```bash
-git add .
-```
-
-### Langkah 6: Membuat commit
-
-```bash
-git commit -m "Menambahkan fitur data anggota"
-```
-
-### Langkah 7: Mengirim branch ke GitHub
-
-```bash
-git push -u origin nama-fitur
-```
-
-Contoh:
-
-```bash
-git push -u origin fitur-data-anggota
-```
-
-### Langkah 8: Membuat Pull Request
-
-1. Buka repository GitHub.
-2. Pilih menu Pull Requests.
-3. Klik New Pull Request.
-4. Pilih branch tujuan (Base): main.
-5. Pilih branch pekerjaan (Compare): fitur-data-anggota.
-6. Isi judul dan deskripsi perubahan.
-7. Klik Create Pull Request.
-8. Minta anggota yang bertugas melakukan review.
-9. Jika sudah disetujui, klik Merge Pull Request.
-
----
-
-# 5. MENGELOLA BRANCH
-
-| Perintah                        | Fungsi                                        |
-| ------------------------------- | --------------------------------------------- |
-| `git branch`                    | Melihat daftar branch lokal                   |
-| `git branch -a`                 | Melihat seluruh branch lokal dan remote       |
-| `git branch nama`               | Membuat branch baru                           |
-| `git switch nama`               | Berpindah branch                              |
-| `git switch -c nama`            | Membuat dan berpindah ke branch baru          |
-| `git branch -d nama`            | Menghapus branch lokal yang sudah digabungkan |
-| `git push origin --delete nama` | Menghapus branch di GitHub                    |
-
-Contoh:
-
-```bash
-git branch
-git switch main
-git switch -c fitur-peminjaman
-```
-
----
-
-# 6. MEMPERBARUI PROYEK SETELAH ANGGOTA LAIN MELAKUKAN MERGE
-
-Jika pekerjaan anggota lain sudah digabungkan ke branch main, anggota lainnya harus mengambil perubahan terbaru.
-
-```bash
-git switch main
-git pull origin main
-```
-
-Setelah itu, buat branch baru untuk pekerjaan berikutnya:
-
-```bash
-git switch -c fitur-baru
-```
-
-Dengan begitu, pekerjaan selanjutnya dimulai dari kode terbaru.
-
----
-
-# 7. MEMERIKSA DAN MEMPERBAIKI PERUBAHAN
-
-| Perintah                         | Fungsi                                         |
-| -------------------------------- | ---------------------------------------------- |
-| `git status`                     | Melihat status file                            |
-| `git diff`                       | Melihat perubahan kode                         |
-| `git diff --staged`              | Melihat perubahan yang sudah di-stage          |
-| `git restore nama_file`          | Membatalkan perubahan file yang belum di-stage |
-| `git restore --staged nama_file` | Mengeluarkan file dari staging area            |
-| `git log --oneline`              | Melihat riwayat commit                         |
-
-**Perhatian:** Perintah `git restore` dapat membuang perubahan lokal yang belum disimpan. Periksa terlebih dahulu sebelum menggunakannya.
-
----
-
-# 8. MENGATASI MERGE CONFLICT
-
-Merge Conflict terjadi ketika Git tidak dapat menggabungkan perubahan secara otomatis.
-
-Cara mengatasinya:
-
-1. Buka file yang mengalami konflik.
-2. Periksa kedua versi kode.
-3. Tentukan bagian yang ingin dipertahankan.
-4. Gabungkan kode yang diperlukan.
-5. Hapus seluruh penanda konflik.
-6. Simpan file.
-
-Kemudian jalankan:
-
-```bash
-git add .
-git commit -m "Menyelesaikan merge conflict"
-```
-
-Jika proses merge berasal dari Pull Request di GitHub, selesaikan konfliknya melalui GitHub atau secara lokal sesuai kondisi branch.
-
-**Catatan:** Jangan menggunakan `git push --force` sembarangan karena dapat menimpa riwayat perubahan anggota lain.
-
----
-
-# 9. ATURAN KERJA TIM
-
-1. Selalu jalankan `git pull origin main` sebelum memulai pekerjaan baru.
-2. Jangan mengerjakan semua fitur langsung di branch main.
-3. Gunakan branch berbeda untuk setiap fitur.
-4. Gunakan commit message yang jelas dan sesuai perubahan.
-5. Jangan melakukan commit jika kode masih belum selesai atau bermasalah.
-6. Periksa perubahan sebelum melakukan push.
-7. Gunakan Pull Request agar perubahan dapat diperiksa sebelum masuk ke main.
-8. Jangan mengubah atau menghapus kode anggota lain tanpa koordinasi.
-9. Komunikasikan perubahan yang berpotensi memengaruhi file yang dikerjakan anggota lain.
-10. Jangan memasukkan file rahasia seperti `.env` ke GitHub.
-
----
-
-# 10. CONTOH COMMIT MESSAGE
-
-Gunakan pesan commit yang singkat, jelas, dan menggambarkan perubahan.
-
-| Commit Message                        | Keterangan                     |
-| ------------------------------------- | ------------------------------ |
-| `Menambahkan fitur login`             | Menambahkan fitur login        |
-| `Memperbaiki halaman dashboard`       | Memperbaiki tampilan dashboard |
-| `Menambahkan fitur peminjaman buku`   | Menambahkan fitur peminjaman   |
-| `Memperbaiki koneksi database`        | Memperbaiki koneksi database   |
-| `Menghapus kode yang tidak digunakan` | Membersihkan kode              |
-| `Menyelesaikan merge conflict`        | Menyelesaikan konflik          |
-
----
-
-# 11. ALUR SINGKAT YANG WAJIB DIINGAT
-
-```bash
-# 1. Mengambil proyek terbaru
-git pull origin main
-
-# 2. Membuat branch pekerjaan
-git switch -c nama-fitur
-
-# 3. Memeriksa perubahan
-git status
-
-# 4. Menyiapkan perubahan
-git add .
-
-# 5. Menyimpan perubahan
-git commit -m "Pesan perubahan"
-
-# 6. Mengirim perubahan ke GitHub
-git push -u origin nama-fitur
-
-# 7. Membuat Pull Request melalui GitHub
-# 8. Review dan Merge ke main
-```
-
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-
-
-
-
+- `tests/Feature/DatabaseObjectsTest.php` — 20 uji: FUNCTION, VIEW, TRIGGER (stok & audit), CHECK, FK, UNIQUE, PROCEDURE (sukses, buku hilang, ganda, tanggal tidak sah, kondisi kosong), raw query berparameter & aman injeksi, LEFT JOIN, NOT EXISTS, GROUP BY/HAVING.
+- `tests/Feature/AplikasiIntegrasiTest.php` — 5 uji: halaman Laporan, form peminjaman (raw INSERT + trigger stok, sukses & gagal), form pengembalian (CALL procedure), edit buku (raw UPDATE).
+- Pengujian memakai database `pustaka_hub_test` (lihat `phpunit.xml`); buat dulu database tersebut.
+- Hasil terakhir: **27 uji, 101 asersi, lulus**.
+
+## 6. Lokasi raw SQL di kode
+
+| Jalur | Berkas | Query/objek |
+| --- | --- | --- |
+| INSERT | `app/Filament/Resources/Peminjamen/Pages/CreatePeminjaman.php` | `DB::insert` ke `peminjamans`, `detail_peminjamans`, `pengembalians` dalam `DB::transaction` |
+| SELECT berfilter | `app/Filament/Pages/LaporanPustaka.php` (1) | `INNER JOIN` + `LIKE ? OR ?` + filter kategori/ketersediaan + `ORDER BY` |
+| UPDATE | `app/Filament/Resources/Bukus/Pages/EditBuku.php` | `DB::update` ke `bukus` (termasuk foto) |
+| DELETE | `app/Filament/Resources/Kategoris/Tables/KategorisTable.php` | `DB::delete` dari `kategoris`; kegagalan FK ditangkap → notifikasi |
+| JOIN | `app/Filament/Pages/LaporanPustaka.php` (3, 6) | `LEFT JOIN` + `GROUP BY`/`HAVING`, `LEFT JOIN ... IS NULL` |
+| Analitik / objek SQL | `app/Filament/Pages/LaporanPustaka.php` (2, 4, 5, 7), `app/Filament/Widgets/StatsPerpustakaan.php` | `SELECT` dari VIEW, subquery scalar berkorelasi, `NOT EXISTS`, subquery scalar `WHERE`, `SELECT` dari `v_statistik_perpustakaan` |
+| PROCEDURE | `app/Filament/Resources/Pengembalians/Pages/EditPengembalian.php` | `CALL sp_proses_pengembalian(?, ?, ?, @p_hari, @p_denda)` |
+
+## 7. Struktur basis data
+
+8 tabel domain: `users`, `anggotas`, `kategoris`, `bukus`, `peminjamans`, `detail_peminjamans`, `pengembalians`, `log_status_peminjamans`.
+Tabel pendukung framework Laravel (`sessions`, `cache`, `jobs`, `migrations`, dst.) dibuat otomatis oleh `php artisan migrate` dan tidak termasuk domain.
+
+## 8. Aturan bisnis utama
+
+| Kode | Aturan | Implementasi |
+| --- | --- | --- |
+| RB-01 | Setiap peminjaman milik tepat satu anggota | FK `peminjamans.anggota_id` NOT NULL |
+| RB-02 | Setiap peminjaman dicatat tepat satu petugas | FK `peminjamans.user_id` NOT NULL |
+| RB-03 | Satu peminjaman berisi ≥1 detail; satu buku satu baris per peminjaman | FK cascade + UNIQUE `(peminjaman_id, buku_id)` |
+| RB-04 | Jumlah pinjam tidak boleh melebihi stok; stok berkurang otomatis | TRIGGER `trg_detail_before_insert` & `trg_detail_after_insert` + CHECK `stok >= 0` |
+| RB-05 | Setiap buku termasuk tepat satu kategori | FK `bukus.kategori_id` |
+| RB-06 | Satu peminjaman hanya dapat dikembalikan sekali | UNIQUE `pengembalians.peminjaman_id` + validasi `sp_proses_pengembalian` |
+| RB-07 | Pengembalian diproses tepat satu petugas | FK `pengembalians.user_id` (NULL sebelum diproses) |
+| RB-08 | Kondisi buku dicatat per buku (baik/rusak/hilang); buku hilang tidak menambah stok | CHECK `chk_detail_kondisi` + procedure |
+| RB-09 | Denda = hari terlambat × Rp1.000 | `fn_hari_terlambat` + `fn_hitung_denda` |
+| RB-10 | Status hanya `dipinjam`/`dikembalikan`; perubahan status dicatat | CHECK + TRIGGER `trg_peminjaman_after_update` → `log_status_peminjamans` |
+| RB-11 | Jatuh tempo tidak boleh mendahului tanggal pinjam | CHECK `chk_peminjaman_tanggal` |
+| RB-12 | Kategori unik; buku unik per (judul, pengarang) | UNIQUE `kategoris.nama_kategori`, UNIQUE `bukus(judul, pengarang)` |
+
+## 9. Bukti pengujian
+
+Hasil eksekusi tersimpan di [`laporan/bukti/`](laporan/bukti/):
+
+- `03_queries_output.txt` — output 33 statement `db/03_queries.sql`
+- `08_demo_objek_output.txt` — bukti TRIGGER/PROCEDURE/FUNCTION sebelum–sesudah (4 kegagalan diharapkan)
+- `phpunit_output.txt` — ringkasan `php artisan test`
+- `screenshots/` — dashboard, halaman Laporan & Analitik (tiga bagian), form peminjaman, form pengembalian, dan DDL phpMyAdmin

@@ -3,52 +3,46 @@
 namespace App\Filament\Resources\Pengembalians\Pages;
 
 use App\Filament\Resources\Pengembalians\PengembalianResource;
+use App\Support\PesanDb;
 use Carbon\Carbon;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class EditPengembalian extends EditRecord
 {
     protected static string $resource = PengembalianResource::class;
 
-    protected const TARIF_DENDA_PER_HARI = 1000;
-
-    // Kondisi yang TIDAK menambah stok saat buku dikembalikan
-    protected const KONDISI_TIDAK_MENAMBAH_STOK = ['hilang'];
-
-    protected function mutateFormDataBeforeSave(array $data): array
-    {
-        $peminjaman = $this->record->peminjaman;
-
-        $jatuhTempo = Carbon::parse($peminjaman->tanggal_jatuh_tempo)->startOfDay();
-        $kembali = Carbon::parse($data['tanggal_kembali'])->startOfDay();
-
-        $hariTerlambat = $kembali->greaterThan($jatuhTempo)
-            ? (int) $jatuhTempo->diffInDays($kembali)
-            : 0;
-
-        $data['user_id'] = Auth::id();
-        $data['denda'] = $hariTerlambat * self::TARIF_DENDA_PER_HARI;
-
-        return $data;
-    }
-
+    /**
+     * Form menyimpan tanggal_kembali dan kondisi tiap buku (repeater
+     * detail_peminjamans.kondisi_kembali) lebih dulu. Proses pengembalian
+     * selebihnya dijalankan stored PROCEDURE: validasi, hitung denda lewat
+     * stored FUNCTION, isi baris pengembalian, ubah status, dan kembalikan
+     * stok (buku berkondisi 'hilang' tidak menambah stok).
+     */
     protected function afterSave(): void
     {
         $peminjaman = $this->record->peminjaman;
 
-        // Pengaman: stok hanya diproses sekali
-        if ($peminjaman->status !== 'dipinjam') {
-            return;
+        try {
+            DB::transaction(function () use ($peminjaman) {
+                DB::statement('CALL sp_proses_pengembalian(?, ?, ?, @p_hari, @p_denda)', [
+                    $peminjaman->id,
+                    Auth::id(),
+                    Carbon::parse($this->record->tanggal_kembali)->toDateString(),
+                ]);
+
+                DB::selectOne('SELECT @p_hari AS hari_terlambat, @p_denda AS denda');
+            });
+        } catch (QueryException $e) {
+            throw ValidationException::withMessages([
+                'data.tanggal_kembali' => PesanDb::ramah($e),
+            ]);
         }
 
-        foreach ($peminjaman->details()->with('buku')->get() as $detail) {
-            if (! in_array($detail->kondisi_kembali, self::KONDISI_TIDAK_MENAMBAH_STOK, true)) {
-                $detail->buku->increment('stok', $detail->jumlah);
-            }
-        }
-
-        $peminjaman->update(['status' => 'dikembalikan']);
+        $this->record->refresh();
     }
 
     protected function getRedirectUrl(): string

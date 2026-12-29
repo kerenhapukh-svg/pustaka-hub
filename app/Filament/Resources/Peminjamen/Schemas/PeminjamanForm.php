@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Peminjamen\Schemas;
 
+use App\Models\Buku;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
@@ -27,20 +28,21 @@ class PeminjamanForm
                 DatePicker::make('tanggal_jatuh_tempo')
                     ->label('Tanggal Jatuh Tempo')
                     ->default(now()->addDays(7))
+                    ->afterOrEqual('tanggal_pinjam')
                     ->required(),
+                // Repeater TANPA ->relationship(): baris detail disimpan sendiri
+                // oleh CreatePeminjaman dengan DB::insert (raw SQL), bukan Eloquent.
                 Repeater::make('details')
                     ->label('Buku yang Dipinjam')
-                    ->relationship()
                     ->schema([
                         Select::make('buku_id')
                             ->label('Buku')
-                            ->relationship(
-                                'buku',
-                                'judul',
-                                fn ($query) => $query->where('stok', '>', 0)
-                            )
+                            ->options(fn () => Buku::query()
+                                ->where('stok', '>', 0)
+                                ->orderBy('judul')
+                                ->get()
+                                ->mapWithKeys(fn (Buku $b) => [$b->id => $b->judul.' (stok '.$b->stok.')']))
                             ->searchable()
-                            ->preload()
                             ->required(),
                         TextInput::make('jumlah')
                             ->numeric()
@@ -51,7 +53,6 @@ class PeminjamanForm
                     ->minItems(1)
                     ->defaultItems(1)
                     ->columnSpanFull(),
-            
             ]);
     }
 }
